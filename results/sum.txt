@@ -1,0 +1,142 @@
+Function: _init
+Address: 00401000
+
+int _init(EVP_PKEY_CTX *ctx)
+
+{
+  int iVar1;
+  
+  iVar1 = 0;
+  if (PTR___gmon_start___00403fe0 != (undefined *)0x0) {
+    iVar1 = (*(code *)PTR___gmon_start___00403fe0)();
+  }
+  return iVar1;
+}
+
+
+
+Function: FUN_00401020
+Address: 00401020
+
+void FUN_00401020(void)
+
+{
+  (*(code *)PTR_00403ff8)();
+  return;
+}
+
+
+
+Function: _start
+Address: 00401040
+
+void processEntry _start(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined1 auStack_8 [8];
+  
+  (*(code *)PTR___libc_start_main_00403fd8)(main,param_2,&stack0x00000008,0,0,param_1,auStack_8);
+  do {
+                    /* WARNING: Do nothing block with infinite loop */
+  } while( true );
+}
+
+
+
+Function: _dl_relocate_static_pie
+Address: 00401070
+
+void _dl_relocate_static_pie(void)
+
+{
+  return;
+}
+
+
+
+Function: deregister_tm_clones
+Address: 00401080
+
+/* WARNING: Removing unreachable block (ram,0x0040108d) */
+/* WARNING: Removing unreachable block (ram,0x00401097) */
+
+void deregister_tm_clones(void)
+
+{
+  return;
+}
+
+
+
+Function: register_tm_clones
+Address: 004010b0
+
+/* WARNING: Removing unreachable block (ram,0x004010cf) */
+/* WARNING: Removing unreachable block (ram,0x004010d9) */
+
+void register_tm_clones(void)
+
+{
+  return;
+}
+
+
+
+Function: __do_global_dtors_aux
+Address: 004010f0
+
+void __do_global_dtors_aux(void)
+
+{
+  if (completed_0 == '\0') {
+    deregister_tm_clones();
+    completed_0 = 1;
+    return;
+  }
+  return;
+}
+
+
+
+Function: add
+Address: 00401126
+
+int add(int a,int b)
+
+{
+  int b_local;
+  int a_local;
+  
+  return b + a;
+}
+
+
+
+Function: main
+Address: 0040113a
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int main(void)
+
+{
+  uint uVar1;
+  
+  uVar1 = add(2,3);
+  printf("%d\n",(ulong)uVar1);
+  return 0;
+}
+
+
+
+Function: _fini
+Address: 00401168
+
+void _fini(void)
+
+{
+  return;
+}
+
+
+

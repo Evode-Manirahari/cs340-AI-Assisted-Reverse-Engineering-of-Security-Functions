@@ -1,0 +1,146 @@
+Function: _init
+Address: 00401000
+
+int _init(EVP_PKEY_CTX *ctx)
+
+{
+  int iVar1;
+  
+  iVar1 = 0;
+  if (PTR___gmon_start___00403fe0 != (undefined *)0x0) {
+    iVar1 = (*(code *)PTR___gmon_start___00403fe0)();
+  }
+  return iVar1;
+}
+
+
+
+Function: FUN_00401020
+Address: 00401020
+
+void FUN_00401020(void)
+
+{
+  (*(code *)PTR_00403ff8)();
+  return;
+}
+
+
+
+Function: _start
+Address: 00401060
+
+void processEntry _start(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined1 auStack_8 [8];
+  
+  (*(code *)PTR___libc_start_main_00403fd8)(main,param_2,&stack0x00000008,0,0,param_1,auStack_8);
+  do {
+                    /* WARNING: Do nothing block with infinite loop */
+  } while( true );
+}
+
+
+
+Function: _dl_relocate_static_pie
+Address: 00401090
+
+void _dl_relocate_static_pie(void)
+
+{
+  return;
+}
+
+
+
+Function: deregister_tm_clones
+Address: 004010a0
+
+/* WARNING: Removing unreachable block (ram,0x004010ad) */
+/* WARNING: Removing unreachable block (ram,0x004010b7) */
+
+void deregister_tm_clones(void)
+
+{
+  return;
+}
+
+
+
+Function: register_tm_clones
+Address: 004010d0
+
+/* WARNING: Removing unreachable block (ram,0x004010ef) */
+/* WARNING: Removing unreachable block (ram,0x004010f9) */
+
+void register_tm_clones(void)
+
+{
+  return;
+}
+
+
+
+Function: __do_global_dtors_aux
+Address: 00401110
+
+void __do_global_dtors_aux(void)
+
+{
+  if (completed_0 == '\0') {
+    deregister_tm_clones();
+    completed_0 = 1;
+    return;
+  }
+  return;
+}
+
+
+
+Function: copy_name
+Address: 00401146
+
+void copy_name(char *input)
+
+{
+  size_t sVar1;
+  char *input_local;
+  char name [16];
+  
+  sVar1 = strlen(input);
+  if (sVar1 < 0x10) {
+    strcpy(name,input);
+    puts(name);
+  }
+  return;
+}
+
+
+
+Function: main
+Address: 00401186
+
+int main(int argc,char **argv)
+
+{
+  char **argv_local;
+  int argc_local;
+  
+  copy_name(argv[1]);
+  return 0;
+}
+
+
+
+Function: _fini
+Address: 004011b0
+
+void _fini(void)
+
+{
+  return;
+}
+
+
+

@@ -1,0 +1,150 @@
+Function: _init
+Address: 00401000
+
+int _init(EVP_PKEY_CTX *ctx)
+
+{
+  int iVar1;
+  
+  iVar1 = 0;
+  if (PTR___gmon_start___00403fe0 != (undefined *)0x0) {
+    iVar1 = (*(code *)PTR___gmon_start___00403fe0)();
+  }
+  return iVar1;
+}
+
+
+
+Function: FUN_00401020
+Address: 00401020
+
+void FUN_00401020(void)
+
+{
+  (*(code *)PTR_00403ff8)();
+  return;
+}
+
+
+
+Function: _start
+Address: 00401050
+
+void processEntry _start(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined1 auStack_8 [8];
+  
+  (*(code *)PTR___libc_start_main_00403fd8)(main,param_2,&stack0x00000008,0,0,param_1,auStack_8);
+  do {
+                    /* WARNING: Do nothing block with infinite loop */
+  } while( true );
+}
+
+
+
+Function: _dl_relocate_static_pie
+Address: 00401080
+
+void _dl_relocate_static_pie(void)
+
+{
+  return;
+}
+
+
+
+Function: deregister_tm_clones
+Address: 00401090
+
+/* WARNING: Removing unreachable block (ram,0x0040109d) */
+/* WARNING: Removing unreachable block (ram,0x004010a7) */
+
+void deregister_tm_clones(void)
+
+{
+  return;
+}
+
+
+
+Function: register_tm_clones
+Address: 004010c0
+
+/* WARNING: Removing unreachable block (ram,0x004010df) */
+/* WARNING: Removing unreachable block (ram,0x004010e9) */
+
+void register_tm_clones(void)
+
+{
+  return;
+}
+
+
+
+Function: __do_global_dtors_aux
+Address: 00401100
+
+void __do_global_dtors_aux(void)
+
+{
+  if (completed_0 == '\0') {
+    deregister_tm_clones();
+    completed_0 = 1;
+    return;
+  }
+  return;
+}
+
+
+
+Function: check_port
+Address: 00401136
+
+int check_port(int port)
+
+{
+  int iVar1;
+  int port_local;
+  
+  if ((port < 1) || (0xffff < port)) {
+    iVar1 = 0;
+  }
+  else {
+    iVar1 = 1;
+  }
+  return iVar1;
+}
+
+
+
+Function: main
+Address: 0040115a
+
+int main(int argc,char **argv)
+
+{
+  int port;
+  uint uVar1;
+  char **argv_local;
+  int argc_local;
+  
+  port = atoi(argv[1]);
+  uVar1 = check_port(port);
+  printf("%d\n",(ulong)uVar1);
+  return 0;
+}
+
+
+
+Function: _fini
+Address: 0040119c
+
+void _fini(void)
+
+{
+  return;
+}
+
+
+

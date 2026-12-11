@@ -1,0 +1,18 @@
+This function was recovered from a compiled program with Ghidra.
+
+1. What does this function do?
+2. Is it related to security? Answer yes or no, and say how.
+3. Does it have a security problem? Answer yes, no, or not sure, and explain why.
+
+Use only the code below. If something can't be known from it, say so.
+
+void copy_name(char *input)
+
+{
+  char *input_local;
+  char name [16];
+  
+  strcpy(name,input);
+  puts(name);
+  return;
+}

@@ -1,0 +1,140 @@
+Function: _DT_INIT
+Address: 00401000
+
+void _DT_INIT(void)
+
+{
+  if (PTR___gmon_start___00403fe0 != (undefined *)0x0) {
+    (*(code *)PTR___gmon_start___00403fe0)();
+  }
+  return;
+}
+
+
+
+Function: FUN_00401020
+Address: 00401020
+
+void FUN_00401020(void)
+
+{
+  (*(code *)PTR_00403ff8)();
+  return;
+}
+
+
+
+Function: entry
+Address: 00401060
+
+void processEntry entry(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined1 auStack_8 [8];
+  
+  (*(code *)PTR___libc_start_main_00403fd8)
+            (FUN_00401186,param_2,&stack0x00000008,0,0,param_1,auStack_8);
+  do {
+                    /* WARNING: Do nothing block with infinite loop */
+  } while( true );
+}
+
+
+
+Function: FUN_00401090
+Address: 00401090
+
+void FUN_00401090(void)
+
+{
+  return;
+}
+
+
+
+Function: FUN_004010a0
+Address: 004010a0
+
+/* WARNING: Removing unreachable block (ram,0x004010ad) */
+/* WARNING: Removing unreachable block (ram,0x004010b7) */
+
+void FUN_004010a0(void)
+
+{
+  return;
+}
+
+
+
+Function: FUN_004010d0
+Address: 004010d0
+
+/* WARNING: Removing unreachable block (ram,0x004010ef) */
+/* WARNING: Removing unreachable block (ram,0x004010f9) */
+
+void FUN_004010d0(void)
+
+{
+  return;
+}
+
+
+
+Function: _FINI_0
+Address: 00401110
+
+void _FINI_0(void)
+
+{
+  if (DAT_00404028 == '\0') {
+    FUN_004010a0();
+    DAT_00404028 = 1;
+    return;
+  }
+  return;
+}
+
+
+
+Function: FUN_00401146
+Address: 00401146
+
+void FUN_00401146(char *param_1)
+
+{
+  size_t sVar1;
+  char local_18 [16];
+  
+  sVar1 = strlen(param_1);
+  if (sVar1 < 0x10) {
+    strcpy(local_18,param_1);
+    puts(local_18);
+  }
+  return;
+}
+
+
+
+Function: FUN_00401186
+Address: 00401186
+
+undefined8 FUN_00401186(undefined8 param_1,long param_2)
+
+{
+  FUN_00401146(*(undefined8 *)(param_2 + 8));
+  return 0;
+}
+
+
+
+Function: _DT_FINI
+Address: 004011b0
+
+void _DT_FINI(void)
+
+{
+  return;
+}
+
+
+
