@@ -3,6 +3,7 @@ import ghidra.app.decompiler.DecompInterface;
 import ghidra.app.decompiler.DecompileResults;
 import ghidra.program.model.listing.Function;
 import ghidra.program.model.listing.FunctionIterator;
+import ghidra.program.model.listing.Instruction;
 import java.io.PrintWriter;
 
 public class ExportFunctions extends GhidraScript {
@@ -30,6 +31,13 @@ public class ExportFunctions extends GhidraScript {
                     out.println(result.getDecompiledFunction().getC());
                 } else {
                     out.println("Decompilation failed");
+                }
+
+                // Also save the assembly, one instruction per line.
+                out.println("Assembly:");
+                for (Instruction ins : currentProgram.getListing()
+                        .getInstructions(function.getBody(), true)) {
+                    out.println(ins.getAddress() + "  " + ins);
                 }
 
                 out.println();

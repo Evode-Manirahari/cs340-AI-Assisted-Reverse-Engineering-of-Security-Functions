@@ -1,0 +1,92 @@
+===== Version: with names =====
+> password demo123
+1
+exit code: 0
+
+> password wrong
+0
+exit code: 0
+
+> password
+exit code: 1
+
+> port 80
+1
+exit code: 0
+
+> port 0
+0
+exit code: 0
+
+> port 70000
+0
+exit code: 0
+
+> copy_safe hello
+hello
+exit code: 0
+
+> copy_safe AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+exit code: 0
+
+> copy_safe
+exit code: 1
+
+> copy_unsafe hello
+hello
+exit code: 0
+
+> copy_unsafe AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+Segmentation fault
+exit code: 139
+
+> sum
+5
+exit code: 0
+
+===== Version: _stripped =====
+> password_stripped demo123
+1
+exit code: 0
+
+> password_stripped wrong
+0
+exit code: 0
+
+> password_stripped
+exit code: 1
+
+> port_stripped 80
+1
+exit code: 0
+
+> port_stripped 0
+0
+exit code: 0
+
+> port_stripped 70000
+0
+exit code: 0
+
+> copy_safe_stripped hello
+hello
+exit code: 0
+
+> copy_safe_stripped AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+exit code: 0
+
+> copy_safe_stripped
+exit code: 1
+
+> copy_unsafe_stripped hello
+hello
+exit code: 0
+
+> copy_unsafe_stripped AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+Segmentation fault
+exit code: 139
+
+> sum_stripped
+5
+exit code: 0
+

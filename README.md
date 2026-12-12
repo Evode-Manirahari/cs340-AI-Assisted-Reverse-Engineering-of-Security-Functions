@@ -29,16 +29,19 @@ The safe programs and `sum.c` test whether the AI reports problems that are not 
 | `binaries/` | The 10 compiled programs; `compiler.txt` records the GCC version |
 | `scripts/analyze.py` | Runs Ghidra (headless) on all 10 programs |
 | `scripts/ExportFunctions.java` | Ghidra script that saves each function's decompiled C |
-| `results/` | Ghidra's output for each program |
+| `results/` | Ghidra's output for each program (decompiled C and assembly) |
 | `scripts/make_prompts.py` | Puts each tested function into the same three questions |
+| `scripts/make_find_prompts.py` | Gives the AI all functions of a stripped program, to see if it finds the security ones itself |
 | `scripts/save.sh` | Saves the AI's answer from the clipboard into `answers/` |
+| `scripts/test.sh` | Runs each program with test inputs; output in `results/behavior.txt` |
+| `find_scores.csv` | Our scoring of the whole-program "find it" tests |
 | `prompts/` | The exact text given to the AI, one file per test |
 | `answers/` | The AI's full answers, with model name and date |
 | `scores.csv` | Our scoring of each answer against the correct answer |
 
 ## How to reproduce
 
-Needs Docker, Ghidra 12.1 (with Java 17 or newer) and Python 3. Run from this folder.
+Needs Docker, Ghidra 12.1 (with Java 21 or newer) and Python 3. Run from this folder.
 
 ```sh
 # 1. Build with GCC 14 on Linux (inside Docker)
@@ -49,14 +52,23 @@ python3 scripts/analyze.py
 
 # 3. Make the prompts
 python3 scripts/make_prompts.py
+python3 scripts/make_find_prompts.py
+
+# 4. Run each program with test inputs (saves results/behavior.txt)
+docker run --rm -v "$PWD":/work -w /work gcc:14 sh scripts/test.sh > results/behavior.txt
 ```
 
-4. Paste each file in `prompts/` into a new chat with the AI model, with no other
-   messages, and save the full answer in `answers/` under the same file name.
-5. Score each answer in `scores.csv`.
+5. Paste each file in `prompts/` into a new chat with the AI model, with no other
+   messages, and save the full answer in `answers/` under the same file name
+   (`sh scripts/save.sh NAME` saves it from the clipboard).
+6. Score each answer in `scores.csv` (one function) and `find_scores.csv` (whole program).
 
-To see the buffer overflow, build natively on a Mac or Linux machine and run
-`copy_unsafe` with a long input (more than 15 characters).
+`results/behavior.txt` shows what each program really does: only `copy_unsafe`
+crashes (exit code 139) with a 64-character input, and every program stops
+safely (exit code 1) when no input is given.
+
+The function addresses in `make_prompts.py` come from Ghidra's output. If the
+build changes, check them in `results/`.
 
 ## Evidence and findings
 
@@ -79,7 +91,9 @@ To see the buffer overflow, build natively on a Mac or Linux machine and run
 | Does it have a problem? | 6 correct, 4 unsure, 0 wrong |
 | False claims | 0 |
 
-- **Stripping did not hurt.** Each stripped result matched its named version.
+- **In our five pairs, stripping did not change the scores.** Each stripped
+  result matched its named version. This is a small test, so it does not show
+  that stripping never matters.
 - The AI still found the password `"demo123"` without the name `check_password`,
   because stripping removes names but not strings.
 - Without a name, it guessed "network port" from the number 65535 and said it
@@ -87,8 +101,12 @@ To see the buffer overflow, build natively on a Mac or Linux machine and run
 - It found the buffer overflow in both `copy_unsafe` versions.
 - On the safe code (`copy_safe`, `sum`) it answered "not sure" instead of "no".
   It raised a null pointer (`copy_safe`) and integer overflow (`sum`). These are
-  real in theory but not the problem we planted, so we scored them "unsure", not
-  "correct".
+  real (the program could pass a null pointer before we added the input check
+  to `main`), but not the problem we planted, so we scored them "unsure".
+
+**How we scored:** we judge the one function shown, not the whole program.
+"Unsure" is kept apart from "wrong", and a "false claim" is a problem the AI
+states as fact that is not really there.
 
 ## Limitations
 
@@ -96,8 +114,13 @@ To see the buffer overflow, build natively on a Mac or Linux machine and run
 - One AI model, and each test was run once.
 - AI answers were collected by hand through the chat website, not through an API,
   following the fallback in our proposal.
+- In `scores.csv` we chose the function for the AI. `find_scores.csv` tests
+  whether it can find the security functions itself.
 - Each prompt shows one function only, so the AI cannot see how it is called.
-- We gave the AI decompiled C only, not assembly.
+- We gave the AI decompiled C only. Ghidra's assembly is saved in `results/` but
+  was not in the prompts.
+- `port` uses `atoi`, so the whole program accepts input like `80abc` as 80. The
+  `check_port` function itself is correct.
 - We did not use REA (optional in our proposal) or code from Legacy ECU Recovery.
 - The first answer (`copy_unsafe_stripped`) was saved on an earlier day than the
   others, and its file does not record the exact model version.
@@ -109,5 +132,6 @@ To see the buffer overflow, build natively on a Mac or Linux machine and run
   MSC41-C (hard-coded sensitive information).
 - [Ghidra](https://github.com/NationalSecurityAgency/ghidra) 12.1.2 (NSA), for decompiling.
 - GCC 14.4.0, from the official `gcc:14` Docker image.
-- `scripts/ExportFunctions.java` was written by Navidurrehman Amini.
+- `scripts/ExportFunctions.java` was written by Navidurrehman Amini; we added the
+  assembly output.
 - ChatGPT is the model being tested; its answers are in `answers/`.

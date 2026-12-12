@@ -7,5 +7,6 @@ int check_port(int port) {
 }
 
 int main(int argc, char *argv[]) {
+    if (argc < 2) return 1;  // Stop if no input was given.
     printf("%d\n", check_port(atoi(argv[1])));
 }

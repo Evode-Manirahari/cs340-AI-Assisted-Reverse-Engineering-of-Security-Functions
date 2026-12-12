@@ -27,7 +27,8 @@ for program in addresses:
 
         # Keep only the code after our address, up to the next function.
         code = text.split("Address: " + addresses[program])[1]
-        code = code.split("Function: ")[0].strip()
+        code = code.split("Function: ")[0]
+        code = code.split("Assembly:")[0].strip()
 
         # Save the question and the code together.
         file = open("prompts/" + name + ".txt", "w")

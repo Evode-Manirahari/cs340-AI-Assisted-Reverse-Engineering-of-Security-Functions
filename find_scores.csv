@@ -1,0 +1,6 @@
+test,correct_answer,found_right_function (yes/no),other_functions_flagged (count),problem (correct/wrong/unsure),notes
+find_password,FUN_00401136 is security related (hardcoded password); problem: yes,,,,
+find_port,FUN_00401136 is security related (input check); problem: no,,,,
+find_copy_unsafe,FUN_00401136 is security related (copy into 16 bytes); problem: yes (buffer overflow),,,,
+find_copy_safe,FUN_00401146 is security related (copy with length check); problem: no,,,,
+find_sum,No function is security related (FUN_00401126 only adds),,,,

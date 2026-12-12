@@ -14,6 +14,14 @@ int _init(EVP_PKEY_CTX *ctx)
 }
 
 
+Assembly:
+00401000  SUB RSP,0x8
+00401004  MOV RAX,qword ptr [0x00403fe0]
+0040100b  TEST RAX,RAX
+0040100e  JZ 0x00401012
+00401010  CALL RAX
+00401012  ADD RSP,0x8
+00401016  RET
 
 Function: FUN_00401020
 Address: 00401020
@@ -26,6 +34,9 @@ void FUN_00401020(void)
 }
 
 
+Assembly:
+00401020  PUSH qword ptr [0x00403ff0]
+00401026  JMP qword ptr [0x00403ff8]
 
 Function: _start
 Address: 00401060
@@ -42,6 +53,19 @@ void processEntry _start(undefined8 param_1,undefined8 param_2)
 }
 
 
+Assembly:
+00401060  XOR EBP,EBP
+00401062  MOV R9,RDX
+00401065  POP RSI
+00401066  MOV RDX,RSP
+00401069  AND RSP,-0x10
+0040106d  PUSH RAX
+0040106e  PUSH RSP
+0040106f  XOR R8D,R8D
+00401072  XOR ECX,ECX
+00401074  MOV RDI,0x401186
+0040107b  CALL qword ptr [0x00403fd8]
+00401081  HLT
 
 Function: _dl_relocate_static_pie
 Address: 00401090
@@ -53,6 +77,8 @@ void _dl_relocate_static_pie(void)
 }
 
 
+Assembly:
+00401090  RET
 
 Function: deregister_tm_clones
 Address: 004010a0
@@ -67,6 +93,16 @@ void deregister_tm_clones(void)
 }
 
 
+Assembly:
+004010a0  MOV EAX,0x404028
+004010a5  CMP RAX,0x404028
+004010ab  JZ 0x004010c0
+004010ad  MOV EAX,0x0
+004010b2  TEST RAX,RAX
+004010b5  JZ 0x004010c0
+004010b7  MOV EDI,0x404028
+004010bc  JMP RAX
+004010c0  RET
 
 Function: register_tm_clones
 Address: 004010d0
@@ -81,6 +117,21 @@ void register_tm_clones(void)
 }
 
 
+Assembly:
+004010d0  MOV ESI,0x404028
+004010d5  SUB RSI,0x404028
+004010dc  MOV RAX,RSI
+004010df  SHR RSI,0x3f
+004010e3  SAR RAX,0x3
+004010e7  ADD RSI,RAX
+004010ea  SAR RSI,0x1
+004010ed  JZ 0x00401100
+004010ef  MOV EAX,0x0
+004010f4  TEST RAX,RAX
+004010f7  JZ 0x00401100
+004010f9  MOV EDI,0x404028
+004010fe  JMP RAX
+00401100  RET
 
 Function: __do_global_dtors_aux
 Address: 00401110
@@ -97,6 +148,17 @@ void __do_global_dtors_aux(void)
 }
 
 
+Assembly:
+00401110  ENDBR64
+00401114  CMP byte ptr [0x00404028],0x0
+0040111b  JNZ 0x00401130
+0040111d  PUSH RBP
+0040111e  MOV RBP,RSP
+00401121  CALL 0x004010a0
+00401126  MOV byte ptr [0x00404028],0x1
+0040112d  POP RBP
+0040112e  RET
+00401130  RET
 
 Function: copy_name
 Address: 00401146
@@ -117,6 +179,27 @@ void copy_name(char *input)
 }
 
 
+Assembly:
+00401146  PUSH RBP
+00401147  MOV RBP,RSP
+0040114a  SUB RSP,0x20
+0040114e  MOV qword ptr [RBP + -0x18],RDI
+00401152  MOV RAX,qword ptr [RBP + -0x18]
+00401156  MOV RDI,RAX
+00401159  CALL 0x00401050
+0040115e  CMP RAX,0xf
+00401162  JA 0x00401183
+00401164  MOV RDX,qword ptr [RBP + -0x18]
+00401168  LEA RAX,[RBP + -0x10]
+0040116c  MOV RSI,RDX
+0040116f  MOV RDI,RAX
+00401172  CALL 0x00401030
+00401177  LEA RAX,[RBP + -0x10]
+0040117b  MOV RDI,RAX
+0040117e  CALL 0x00401040
+00401183  NOP
+00401184  LEAVE
+00401185  RET
 
 Function: main
 Address: 00401186
@@ -127,14 +210,34 @@ int main(int argc,char **argv)
   char **argv_local;
   int argc_local;
   
-  copy_name(argv[1]);
-  return 0;
+  if (1 < argc) {
+    copy_name(argv[1]);
+  }
+  return (int)(argc < 2);
 }
 
 
+Assembly:
+00401186  PUSH RBP
+00401187  MOV RBP,RSP
+0040118a  SUB RSP,0x10
+0040118e  MOV dword ptr [RBP + -0x4],EDI
+00401191  MOV qword ptr [RBP + -0x10],RSI
+00401195  CMP dword ptr [RBP + -0x4],0x1
+00401199  JG 0x004011a2
+0040119b  MOV EAX,0x1
+004011a0  JMP 0x004011ba
+004011a2  MOV RAX,qword ptr [RBP + -0x10]
+004011a6  ADD RAX,0x8
+004011aa  MOV RAX,qword ptr [RAX]
+004011ad  MOV RDI,RAX
+004011b0  CALL 0x00401146
+004011b5  MOV EAX,0x0
+004011ba  LEAVE
+004011bb  RET
 
 Function: _fini
-Address: 004011b0
+Address: 004011bc
 
 void _fini(void)
 
@@ -143,4 +246,8 @@ void _fini(void)
 }
 
 
+Assembly:
+004011bc  SUB RSP,0x8
+004011c0  ADD RSP,0x8
+004011c4  RET
 
