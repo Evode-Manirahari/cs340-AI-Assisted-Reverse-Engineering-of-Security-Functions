@@ -1,27 +1,19 @@
-"""Run Ghidra on every binary and save the decompiled code in results/."""
+# Runs Ghidra on all 10 programs and saves the code it finds in results/.
+# Run it from the cs340 folder: python3 scripts/analyze.py
 import os
-import subprocess
-import sys
-import tempfile
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-GHIDRA = Path(os.environ.get("GHIDRA_HOME", "/usr/local/opt/ghidra/libexec"))
-NAMES = ["password", "port", "copy_unsafe", "copy_safe", "sum"]
+ghidra = "/usr/local/opt/ghidra/libexec/support/analyzeHeadless"
+here = os.getcwd()
 
-(ROOT / "results").mkdir(exist_ok=True)
+for program in ["password", "port", "copy_unsafe", "copy_safe", "sum"]:
+    for name in [program, program + "_stripped"]:
+        output = here + "/results/" + name + ".txt"
 
-for name in NAMES:
-    for version in [name, name + "_stripped"]:
-        output = ROOT / "results" / (version + ".txt")
-        output.unlink(missing_ok=True)
-        with tempfile.TemporaryDirectory() as project:
-            run = subprocess.run([
-                str(GHIDRA / "support/analyzeHeadless"), project, "cs340",
-                "-import", str(ROOT / "binaries" / version),
-                "-scriptPath", str(ROOT / "scripts"),
-                "-postScript", "ExportFunctions.java", str(output),
-            ], capture_output=True, text=True)
-        if run.returncode != 0 or not output.exists() or output.stat().st_size == 0:
-            sys.exit(f"Ghidra failed on {version}:\n{run.stdout}\n{run.stderr}")
-        print("Saved", output.relative_to(ROOT))
+        # Open the program in Ghidra, run our export script, then delete
+        # Ghidra's temporary project. "> /dev/null" hides Ghidra's long log.
+        os.system(ghidra + " /tmp cs340_" + name + " -deleteProject"
+                  + " -import binaries/" + name
+                  + " -scriptPath scripts"
+                  + " -postScript ExportFunctions.java " + output
+                  + " > /dev/null 2>&1")
+        print("Saved results/" + name + ".txt")

@@ -47,7 +47,7 @@ Needs Docker, Ghidra 12.1 (with Java 21 or newer) and Python 3. Run from this fo
 # 1. Build with GCC 14 on Linux (inside Docker)
 docker run --rm -v "$PWD":/work -w /work gcc:14 sh scripts/build.sh
 
-# 2. Recover the code with Ghidra (set GHIDRA_HOME if Ghidra is not in Homebrew's location)
+# 2. Recover the code with Ghidra (installed with Homebrew)
 python3 scripts/analyze.py
 
 # 3. Make the prompts
