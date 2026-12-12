@@ -4,8 +4,7 @@ CS 340 Final Project. Team: Evode Manirahari and Navidurrehman Amini.
 
 ## Project overview
 
-**Question:** Can an AI model correctly explain security-related functions in a
-compiled program when the function names and debugging information are removed?
+**Question:** Can an AI model correctly explain security-related functions in a compiled program when the function names and debugging information are removed?
 
 We wrote five small C programs, compiled each one twice (with names, and
 stripped), recovered the code with Ghidra, and asked an AI model the same three
@@ -32,6 +31,7 @@ The safe programs and `sum.c` test whether the AI reports problems that are not 
 | `scripts/ExportFunctions.java` | Ghidra script that saves each function's decompiled C |
 | `results/` | Ghidra's output for each program |
 | `scripts/make_prompts.py` | Puts each tested function into the same three questions |
+| `scripts/save.sh` | Saves the AI's answer from the clipboard into `answers/` |
 | `prompts/` | The exact text given to the AI, one file per test |
 | `answers/` | The AI's full answers, with model name and date |
 | `scores.csv` | Our scoring of each answer against the correct answer |
@@ -70,7 +70,25 @@ To see the buffer overflow, build natively on a Mac or Linux machine and run
 - In an earlier Apple Clang build, Ghidra showed the buffer as 24 bytes instead of
   16, and Clang added a stack canary that GCC did not.
 
-**AI results:** _To be completed when all 10 tests are scored._
+**AI results** (ChatGPT, GPT 6.2, one new chat per test; full answers in `answers/`):
+
+| Question | Result (10 tests) |
+|---|---|
+| What does it do? | 10 correct |
+| Is it security related? | 10 correct |
+| Does it have a problem? | 6 correct, 4 unsure, 0 wrong |
+| False claims | 0 |
+
+- **Stripping did not hurt.** Each stripped result matched its named version.
+- The AI still found the password `"demo123"` without the name `check_password`,
+  because stripping removes names but not strings.
+- Without a name, it guessed "network port" from the number 65535 and said it
+  could not be sure.
+- It found the buffer overflow in both `copy_unsafe` versions.
+- On the safe code (`copy_safe`, `sum`) it answered "not sure" instead of "no".
+  It raised a null pointer (`copy_safe`) and integer overflow (`sum`). These are
+  real in theory but not the problem we planted, so we scored them "unsure", not
+  "correct".
 
 ## Limitations
 
@@ -79,9 +97,16 @@ To see the buffer overflow, build natively on a Mac or Linux machine and run
 - AI answers were collected by hand through the chat website, not through an API,
   following the fallback in our proposal.
 - Each prompt shows one function only, so the AI cannot see how it is called.
+- We gave the AI decompiled C only, not assembly.
+- We did not use REA (optional in our proposal) or code from Legacy ECU Recovery.
+- The first answer (`copy_unsafe_stripped`) was saved on an earlier day than the
+  others, and its file does not record the exact model version.
 
 ## Sources and attribution
 
+- [SEI CERT C Coding Standard](https://wiki.sei.cmu.edu/confluence/display/c/):
+  `copy_unsafe` breaks STR31-C (string buffer too small) and `password` breaks
+  MSC41-C (hard-coded sensitive information).
 - [Ghidra](https://github.com/NationalSecurityAgency/ghidra) 12.1.2 (NSA), for decompiling.
 - GCC 14.4.0, from the official `gcc:14` Docker image.
 - `scripts/ExportFunctions.java` was written by Navidurrehman Amini.
