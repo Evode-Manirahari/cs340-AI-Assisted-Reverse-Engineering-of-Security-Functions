@@ -164,9 +164,15 @@ states as fact that is not really there.
 
 ## Sources and attribution
 
-- [SEI CERT C Coding Standard](https://wiki.sei.cmu.edu/confluence/display/c/):
-  `copy_unsafe` breaks STR31-C (string buffer too small) and `password` breaks
-  MSC41-C (hard-coded sensitive information).
+- [SEI CERT C Coding Standard](https://wiki.sei.cmu.edu/confluence/display/c/SEI+CERT+C+Coding+Standard):
+  `copy_unsafe` breaks [STR31-C](https://wiki.sei.cmu.edu/confluence/display/c/STR31-C.+Guarantee+that+storage+for+strings+has+sufficient+space+for+character+data+and+the+null+terminator)
+  (string buffer too small), which `copy_safe` follows; `password` breaks
+  [MSC41-C](https://wiki.sei.cmu.edu/confluence/display/c/MSC41-C.+Never+hard+code+sensitive+information)
+  (hard-coded sensitive information); `port`'s `main` uses `atoi`, see
+  [ERR34-C](https://wiki.sei.cmu.edu/confluence/display/c/ERR34-C.+Detect+errors+when+converting+a+string+to+a+number).
+  The AI's other concerns match [INT32-C](https://wiki.sei.cmu.edu/confluence/display/c/INT32-C.+Ensure+that+operations+on+signed+integers+do+not+result+in+overflow)
+  (integer overflow, `sum`) and [EXP34-C](https://wiki.sei.cmu.edu/confluence/display/c/EXP34-C.+Do+not+dereference+null+pointers)
+  (null pointer, `copy_safe`).
 - [Ghidra](https://github.com/NationalSecurityAgency/ghidra) 12.1.2 (NSA), for decompiling.
 - GCC 14.4.0, from the official `gcc:14` Docker image.
 
