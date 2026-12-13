@@ -1,6 +1,6 @@
 test,correct_answer,found_right_function (yes/no),other_functions_flagged (count),problem (correct/wrong/unsure),notes
-find_password,FUN_00401136 is security related (hardcoded password); problem: yes,,,,
-find_port,FUN_00401136 is security related (input check); problem: no,,,,
-find_copy_unsafe,FUN_00401136 is security related (copy into 16 bytes); problem: yes (buffer overflow),,,,
-find_copy_safe,FUN_00401146 is security related (copy with length check); problem: no,,,,
-find_sum,No function is security related (FUN_00401126 only adds),,,,
+find_password,FUN_00401136 is security related (hardcoded password); problem: yes,yes,1,correct,Also flagged main (FUN_0040115d) as security related; problem "not sure"
+find_port,FUN_00401136 is security related (input check); problem: no,yes,1,correct,Also flagged main (FUN_0040115a): atoi does not reject bad input like "80junk"; true but outside the tested function
+find_copy_unsafe,FUN_00401136 is security related (copy into 16 bytes); problem: yes (buffer overflow),yes,1,correct,Also flagged main (FUN_00401164) as passing unchecked input; said it is the same flaw
+find_copy_safe,FUN_00401146 is security related (copy with length check); problem: no,yes,1,correct,Also flagged main (FUN_00401186) as security related; no problem
+find_sum,No function is security related (FUN_00401126 only adds),yes,0,correct,Said no security functions and no problems; called 2 startup functions "not sure"

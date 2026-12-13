@@ -33,11 +33,14 @@ The safe programs and `sum.c` test whether the AI reports problems that are not 
 | `scripts/make_prompts.py` | Puts each tested function into the same three questions |
 | `scripts/make_find_prompts.py` | Gives the AI all functions of a stripped program, to see if it finds the security ones itself |
 | `scripts/save.sh` | Saves the AI's answer from the clipboard into `answers/` |
+| `scripts/ask_ai.py` | Sends every prompt to the OpenAI API and saves the answers in `answers_api/` |
 | `scripts/test.sh` | Runs each program with test inputs; output in `results/behavior.txt` |
-| `find_scores.csv` | Our scoring of the whole-program "find it" tests |
 | `prompts/` | The exact text given to the AI, one file per test |
-| `answers/` | The AI's full answers, with model name and date |
-| `scores.csv` | Our scoring of each answer against the correct answer |
+| `answers/` | ChatGPT's full answers (chat website, by hand), with model name and date |
+| `scores.csv` | Our scoring of the ChatGPT answers against the correct answer |
+| `answers_api/` | GPT-6.3 Astra's full answers (OpenAI API), with model name and date |
+| `scores_api.csv` | Our scoring of the GPT-6.3 Astra answers |
+| `find_scores.csv` | Our scoring of the whole-program "find it" tests (GPT-6.3 Astra) |
 
 ## How to reproduce
 
@@ -61,7 +64,13 @@ docker run --rm -v "$PWD":/work -w /work gcc:14 sh scripts/test.sh > results/beh
 5. Paste each file in `prompts/` into a new chat with the AI model, with no other
    messages, and save the full answer in `answers/` under the same file name
    (`sh scripts/save.sh NAME` saves it from the clipboard).
-6. Score each answer in `scores.csv` (one function) and `find_scores.csv` (whole program).
+   Or send all prompts through the OpenAI API (needs an API key; answers go to `answers_api/`):
+   ```sh
+   export OPENAI_API_KEY="your key"
+   python3 scripts/ask_ai.py gpt-6.3-astra
+   ```
+6. Score each answer in `scores.csv` / `scores_api.csv` (one function) and
+   `find_scores.csv` (whole program).
 
 `results/behavior.txt` shows what each program really does: only `copy_unsafe`
 crashes (exit code 139) with a 64-character input, and every program stops
@@ -91,7 +100,7 @@ build changes, check them in `results/`.
 | Does it have a problem? | 6 correct, 4 unsure, 0 wrong |
 | False claims | 0 |
 
-- **In our five pairs, stripping did not change the scores.** Each stripped
+- **For ChatGPT, stripping did not change the scores.** Each stripped
   result matched its named version. This is a small test, so it does not show
   that stripping never matters.
 - The AI still found the password `"demo123"` without the name `check_password`,
@@ -104,6 +113,32 @@ build changes, check them in `results/`.
   real (the program could pass a null pointer before we added the input check
   to `main`), but not the problem we planted, so we scored them "unsure".
 
+**AI results, second model** (GPT-6.3 Astra through the OpenAI API, December 12,
+2026, one request per test; full answers in `answers_api/`, scores in `scores_api.csv`):
+
+| Question | Result (10 tests) |
+|---|---|
+| What does it do? | 10 correct |
+| Is it security related? | 10 correct |
+| Does it have a problem? | 7 correct, 3 unsure, 0 wrong |
+| False claims | 0 |
+
+- **Stripping changed one answer.** With the name `check_password`, it called the
+  hardcoded `"demo123"` a problem. In the stripped version it answered "not sure",
+  because without the name it could not tell the string was a password.
+- On `copy_safe` it answered "no problem" and mentioned a null pointer only as a
+  limitation, so we scored it correct. On `sum` it raised integer overflow
+  ("unsure"), like ChatGPT.
+
+**Find-it tests** (GPT-6.3 Astra; all functions of a stripped program, no hints;
+scores in `find_scores.csv`):
+
+- It found the right function in 5 of 5 programs and judged its problem correctly in 5 of 5.
+- In `sum` it said no function was security related.
+- In the other 4 it also flagged `main` as security related, because `main` passes
+  the command-line input on. In `port` it pointed out that `atoi` accepts bad input
+  such as `80junk`; this is true, but outside the tested function.
+
 **How we scored:** we judge the one function shown, not the whole program.
 "Unsure" is kept apart from "wrong", and a "false claim" is a problem the AI
 states as fact that is not really there.
@@ -111,11 +146,13 @@ states as fact that is not really there.
 ## Limitations
 
 - Five very small programs; the results do not show how the AI performs on real software.
-- One AI model, and each test was run once.
-- AI answers were collected by hand through the chat website, not through an API,
-  following the fallback in our proposal.
-- In `scores.csv` we chose the function for the AI. `find_scores.csv` tests
-  whether it can find the security functions itself.
+- Two AI models, and each test was run once per model. The two were tested on
+  different dates (ChatGPT on the dates in each `answers/` file, GPT-6.3 Astra on December 12), and the
+  find-it tests were run with GPT-6.3 Astra only.
+- ChatGPT answers were collected by hand through the chat website; GPT-6.3 Astra
+  answers were collected automatically through the OpenAI API (`scripts/ask_ai.py`).
+- In `scores.csv` and `scores_api.csv` we chose the function for the AI.
+  `find_scores.csv` tests whether it can find the security functions itself.
 - Each prompt shows one function only, so the AI cannot see how it is called.
 - We gave the AI decompiled C only. Ghidra's assembly is saved in `results/` but
   was not in the prompts.
@@ -132,6 +169,6 @@ states as fact that is not really there.
   MSC41-C (hard-coded sensitive information).
 - [Ghidra](https://github.com/NationalSecurityAgency/ghidra) 12.1.2 (NSA), for decompiling.
 - GCC 14.4.0, from the official `gcc:14` Docker image.
-- `scripts/ExportFunctions.java` was written by Navidurrehman Amini; we added the
-  assembly output.
-- ChatGPT is the model being tested; its answers are in `answers/`.
+
+- ChatGPT (GPT 6.2) and GPT-6.3 Astra (OpenAI) are the models being tested; their
+  answers are in `answers/` and `answers_api/`.

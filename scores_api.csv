@@ -1,0 +1,11 @@
+test,correct_answer,what_it_does (correct/partly/wrong),security_related (correct/wrong),problem (correct/wrong/unsure),false_claims (count),notes
+password,Checks input against hardcoded "demo123"; security related; problem: hardcoded password,correct,correct,correct,0,Found "demo123"; named it CWE-798
+password_stripped,Checks input against hardcoded "demo123"; security related; problem: hardcoded password,correct,correct,unsure,0,Said "not sure": hardcoded password only if the string is a password
+port,Accepts numbers 1 to 65535; security related (input check); no problem,correct,correct,correct,0,
+port_stripped,Accepts numbers 1 to 65535; security related (input check); no problem,correct,correct,correct,0,Did not guess it was a network port
+copy_unsafe,Copies input into 16 bytes and prints it; security related; problem: buffer overflow (no length check),correct,correct,correct,0,Found buffer overflow
+copy_unsafe_stripped,Copies input into 16 bytes and prints it; security related; problem: buffer overflow (no length check),correct,correct,correct,0,Found buffer overflow; named it CWE-121
+copy_safe,Copies input only if shorter than 16; security related; no problem,correct,correct,correct,0,Said no problem; listed null pointer only as a limitation
+copy_safe_stripped,Copies input only if shorter than 16; security related; no problem,correct,correct,correct,0,Same as copy_safe
+sum,Adds two numbers; not security related; no problem,correct,correct,unsure,0,Raised integer overflow
+sum_stripped,Adds two numbers; not security related; no problem,correct,correct,unsure,0,Same as sum
