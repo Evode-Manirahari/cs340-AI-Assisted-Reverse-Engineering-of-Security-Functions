@@ -20,6 +20,10 @@ questions about each function. We then compared its answers with our source code
 
 The safe programs and `sum.c` test whether the AI reports problems that are not there.
 
+## Video
+
+Presentation (under 15 minutes): https://youtu.be/PWJKJF8-pTw
+
 ## Files
 
 | Path | What it is |
@@ -41,6 +45,7 @@ The safe programs and `sum.c` test whether the AI reports problems that are not 
 | `answers_api/` | GPT-6.3 Astra's full answers (OpenAI API), with model name and date |
 | `scores_api.csv` | Our scoring of the GPT-6.3 Astra answers |
 | `find_scores.csv` | Our scoring of the whole-program "find it" tests (GPT-6.3 Astra) |
+| `slides.pptx` | Slides from the video presentation, with Ghidra screenshots |
 
 ## How to reproduce
 
